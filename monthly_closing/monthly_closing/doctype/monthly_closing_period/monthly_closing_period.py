@@ -8,6 +8,9 @@ from monthly_closing.monthly_closing.checks.tax import run_tax_check
 from monthly_closing.monthly_closing.checks.final import run_final_check
 
 
+APPROVER_ROLES = ["System Manager", "Accounts Manager", "Finance Manager"]
+
+
 class MonthlyClosingPeriod(Document):
     def validate(self):
         self.set_closing_period_name()
@@ -25,10 +28,10 @@ class MonthlyClosingPeriod(Document):
                 + ", ".join(pending_tasks)
             )
 
+        if self.approval_status != "Approved":
+            frappe.throw("Monthly Closing Period must be approved before submit.")
+
         self.status = "Approved"
-        self.approval_status = "Approved"
-        self.approved_by = frappe.session.user
-        self.approved_on = frappe.utils.now()
 
     def set_closing_period_name(self):
         if self.company and self.month and self.year:
@@ -79,3 +82,67 @@ def run_closing_checks(period):
         "message": "Closing checks completed",
         "closing_percentage": doc.closing_percentage
     }
+
+
+def user_can_approve():
+    roles = frappe.get_roles(frappe.session.user)
+    return any(role in roles for role in APPROVER_ROLES)
+
+
+@frappe.whitelist()
+def submit_for_approval(period):
+    doc = frappe.get_doc("Monthly Closing Period", period)
+
+    pending_tasks = [
+        task.task_name for task in doc.tasks
+        if task.status not in ["Completed", "Not Applicable"]
+    ]
+
+    if pending_tasks:
+        frappe.throw(
+            "Cannot submit for approval. Pending tasks: "
+            + ", ".join(pending_tasks)
+        )
+
+    doc.approval_status = "Pending Approval"
+    doc.status = "Completed"
+    doc.save(ignore_permissions=True)
+
+    return {"message": "Submitted for approval"}
+
+
+@frappe.whitelist()
+def approve_closing(period):
+    if not user_can_approve():
+        frappe.throw("You are not allowed to approve this closing period.")
+
+    doc = frappe.get_doc("Monthly Closing Period", period)
+
+    if doc.approval_status != "Pending Approval":
+        frappe.throw("Only periods pending approval can be approved.")
+
+    doc.approval_status = "Approved"
+    doc.status = "Approved"
+    doc.approved_by = frappe.session.user
+    doc.approved_on = frappe.utils.now()
+    doc.save(ignore_permissions=True)
+
+    return {"message": "Monthly Closing approved"}
+
+
+@frappe.whitelist()
+def reject_closing(period, remarks=None):
+    if not user_can_approve():
+        frappe.throw("You are not allowed to reject this closing period.")
+
+    doc = frappe.get_doc("Monthly Closing Period", period)
+
+    if doc.approval_status != "Pending Approval":
+        frappe.throw("Only periods pending approval can be rejected.")
+
+    doc.approval_status = "Rejected"
+    doc.status = "In Progress"
+    doc.approval_remarks = remarks or "Rejected"
+    doc.save(ignore_permissions=True)
+
+    return {"message": "Monthly Closing rejected"}
