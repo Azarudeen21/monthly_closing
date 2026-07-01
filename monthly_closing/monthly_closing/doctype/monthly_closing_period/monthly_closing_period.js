@@ -1,4 +1,25 @@
 frappe.ui.form.on("Monthly Closing Period", {
+    refresh(frm) {
+        if (!frm.is_new()) {
+            frm.add_custom_button("Run Closing Check", () => {
+                frappe.call({
+                    method: "monthly_closing.monthly_closing.doctype.monthly_closing_period.monthly_closing_period.run_closing_checks",
+                    args: {
+                        period: frm.doc.name
+                    },
+                    freeze: true,
+                    freeze_message: "Running closing checks...",
+                    callback(r) {
+                        if (r.message) {
+                            frappe.msgprint(r.message.message);
+                            frm.reload_doc();
+                        }
+                    }
+                });
+            });
+        }
+    },
+
     closing_template(frm) {
         if (!frm.doc.closing_template) {
             return;
