@@ -47,7 +47,13 @@
       "fieldtype": "Percent",
       "label": "Closing Percentage",
       "read_only": 1
-    }
+    },
+{
+    "fieldname": "tasks",
+    "fieldtype": "Table",
+    "label": "Tasks",
+    "options": "Monthly Closing Task"
+}
   ],
   "permissions": [
     {
