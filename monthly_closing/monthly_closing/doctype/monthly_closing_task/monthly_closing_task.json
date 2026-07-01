@@ -24,9 +24,23 @@
       "fieldname": "status",
       "fieldtype": "Select",
       "label": "Status",
-      "options": "Pending\nIn Progress\nCompleted\nNot Applicable",
+      "options": "Pending\nIn Progress\nCompleted\nNot Applicable\nOverdue",
       "default": "Pending",
       "in_list_view": 1
+    },
+    {
+      "fieldname": "priority",
+      "fieldtype": "Select",
+      "label": "Priority",
+      "options": "Low\nMedium\nHigh\nCritical",
+      "default": "Medium",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "mandatory",
+      "fieldtype": "Check",
+      "label": "Mandatory",
+      "default": 1
     },
     {
       "fieldname": "responsible_user",
@@ -37,12 +51,18 @@
     {
       "fieldname": "due_date",
       "fieldtype": "Date",
-      "label": "Due Date"
+      "label": "Due Date",
+      "in_list_view": 1
     },
     {
       "fieldname": "remarks",
       "fieldtype": "Small Text",
       "label": "Remarks"
+    },
+    {
+      "fieldname": "evidence",
+      "fieldtype": "Attach",
+      "label": "Evidence"
     },
     {
       "fieldname": "checked_by",
