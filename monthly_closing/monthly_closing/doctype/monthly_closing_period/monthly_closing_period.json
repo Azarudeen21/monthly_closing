@@ -23,11 +23,11 @@
       "reqd": 1
     },
     {
-    "fieldname": "closing_template",
-    "fieldtype": "Link",
-    "label": "Closing Template",
-    "options": "Monthly Closing Template"
-},
+      "fieldname": "closing_template",
+      "fieldtype": "Link",
+      "label": "Closing Template",
+      "options": "Monthly Closing Template"
+    },
     {
       "fieldname": "month",
       "fieldtype": "Select",
@@ -54,12 +54,42 @@
       "label": "Closing Percentage",
       "read_only": 1
     },
-{
-    "fieldname": "tasks",
-    "fieldtype": "Table",
-    "label": "Tasks",
-    "options": "Monthly Closing Task"
-}
+    {
+      "fieldname": "tasks",
+      "fieldtype": "Table",
+      "label": "Tasks",
+      "options": "Monthly Closing Task"
+    },
+    {
+      "fieldname": "approval_section",
+      "fieldtype": "Section Break",
+      "label": "Approval"
+    },
+    {
+      "fieldname": "approval_status",
+      "fieldtype": "Select",
+      "label": "Approval Status",
+      "options": "Draft\nPending Approval\nApproved\nRejected",
+      "default": "Draft"
+    },
+    {
+      "fieldname": "approved_by",
+      "fieldtype": "Link",
+      "label": "Approved By",
+      "options": "User",
+      "read_only": 1
+    },
+    {
+      "fieldname": "approved_on",
+      "fieldtype": "Datetime",
+      "label": "Approved On",
+      "read_only": 1
+    },
+    {
+      "fieldname": "approval_remarks",
+      "fieldtype": "Small Text",
+      "label": "Approval Remarks"
+    }
   ],
   "permissions": [
     {
