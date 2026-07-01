@@ -23,6 +23,12 @@
       "reqd": 1
     },
     {
+    "fieldname": "closing_template",
+    "fieldtype": "Link",
+    "label": "Closing Template",
+    "options": "Monthly Closing Template"
+},
+    {
       "fieldname": "month",
       "fieldtype": "Select",
       "label": "Month",
