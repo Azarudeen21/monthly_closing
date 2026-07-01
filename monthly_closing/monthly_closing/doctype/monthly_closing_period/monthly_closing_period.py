@@ -11,6 +11,21 @@ class MonthlyClosingPeriod(Document):
         if self.company and self.month and self.year:
             self.closing_period_name = f"{self.company} - {self.month} {self.year}"
 
+
+    def before_submit(self):
+        pending_tasks = [
+            task.task_name for task in self.tasks
+            if task.status not in ["Completed", "Not Applicable"]
+        ]
+
+        if pending_tasks:
+            frappe.throw(
+                "Cannot submit Monthly Closing Period. Pending tasks: "
+                + ", ".join(pending_tasks)
+            )
+
+        self.status = "Approved"
+
     def calculate_closing_percentage(self):
         if not self.tasks:
             self.closing_percentage = 0
