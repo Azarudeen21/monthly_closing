@@ -1,0 +1,36 @@
+{
+  "doctype": "DocType",
+  "name": "Monthly Closing Template Task",
+  "module": "Monthly Closing",
+  "custom": 0,
+  "istable": 1,
+  "editable_grid": 1,
+  "fields": [
+    {
+      "fieldname": "task_name",
+      "fieldtype": "Data",
+      "label": "Task Name",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "category",
+      "fieldtype": "Select",
+      "label": "Category",
+      "options": "Finance\nInventory\nSales\nPurchase\nPayroll\nTax\nFinal",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "default_responsible_user",
+      "fieldtype": "Link",
+      "label": "Default Responsible User",
+      "options": "User"
+    },
+    {
+      "fieldname": "due_days",
+      "fieldtype": "Int",
+      "label": "Due Days After Month End",
+      "default": 3
+    }
+  ]
+}

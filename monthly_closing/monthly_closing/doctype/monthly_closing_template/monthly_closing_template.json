@@ -1,0 +1,43 @@
+{
+    "doctype": "DocType",
+    "name": "Monthly Closing Template",
+    "module": "Monthly Closing",
+    "autoname": "field:template_name",
+    "custom": 0,
+    "is_submittable": 0,
+    "fields": [
+        {
+            "fieldname": "template_name",
+            "fieldtype": "Data",
+            "label": "Template Name",
+            "reqd": 1
+        },
+        {
+            "fieldname": "company",
+            "fieldtype": "Link",
+            "label": "Company",
+            "options": "Company"
+        },
+        {
+            "fieldname": "is_default",
+            "fieldtype": "Check",
+            "label": "Default Template",
+            "default": 1
+        },
+        {
+            "fieldname": "tasks",
+            "fieldtype": "Table",
+            "label": "Tasks",
+            "options": "Monthly Closing Template Task"
+        }
+    ],
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        }
+    ]
+}
