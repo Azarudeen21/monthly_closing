@@ -6,6 +6,7 @@ from monthly_closing.monthly_closing.checks.inventory import run_inventory_check
 from monthly_closing.monthly_closing.checks.payroll import run_payroll_check
 from monthly_closing.monthly_closing.checks.tax import run_tax_check
 from monthly_closing.monthly_closing.checks.final import run_final_check
+from monthly_closing.monthly_closing.notifications import notify_approver, notify_task_users
 
 
 APPROVER_ROLES = ["System Manager", "Accounts Manager", "Finance Manager"]
@@ -77,6 +78,7 @@ def run_closing_checks(period):
 
     doc.calculate_closing_percentage()
     doc.save(ignore_permissions=True)
+    notify_task_users(doc)
 
     return {
         "message": "Closing checks completed",
@@ -107,6 +109,7 @@ def submit_for_approval(period):
     doc.approval_status = "Pending Approval"
     doc.status = "Completed"
     doc.save(ignore_permissions=True)
+    notify_approver(doc)
 
     return {"message": "Submitted for approval"}
 
