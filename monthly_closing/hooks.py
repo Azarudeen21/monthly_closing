@@ -281,3 +281,13 @@ fixtures = [
         ]
     }
 ]
+
+
+
+after_install = [
+    "monthly_closing.monthly_closing.setup.setup_workspace"
+]
+
+after_migrate = [
+    "monthly_closing.monthly_closing.setup.setup_workspace"
+]
