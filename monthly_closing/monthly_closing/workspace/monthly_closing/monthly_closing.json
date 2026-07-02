@@ -1,7 +1,7 @@
 {
  "app": "monthly_closing",
  "charts": [],
- "content": "[{\"type\": \"header\", \"data\": {\"text\": \"Monthly Closing\"}}, {\"type\": \"paragraph\", \"data\": {\"text\": \"Manage monthly closing periods, templates, approvals, reports, and dashboard.\"}}]",
+ "content": "[{\"type\": \"header\", \"data\": {\"text\": \"Monthly Closing\"}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Core\"}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Reports\"}}]",
  "creation": "2026-07-02 10:58:56.997824",
  "custom_blocks": [],
  "docstatus": 0,
@@ -12,7 +12,82 @@
  "indicator_color": "blue",
  "is_hidden": 0,
  "label": "Monthly Closing",
- "links": [],
+ "links": [
+  {
+   "label": "Core",
+   "type": "Card Break"
+  },
+  {
+   "label": "Monthly Closing Dashboard",
+   "type": "Link",
+   "link_type": "Page",
+   "link_to": "monthly-closing-dashboard"
+  },
+  {
+   "label": "Monthly Closing Period",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Monthly Closing Period"
+  },
+  {
+   "label": "Monthly Closing Template",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Monthly Closing Template"
+  },
+  {
+   "label": "Monthly Closing Settings",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Monthly Closing Settings"
+  },
+  {
+   "label": "Reports",
+   "type": "Card Break"
+  },
+  {
+   "label": "Monthly Closing Summary",
+   "type": "Link",
+   "link_type": "Report",
+   "link_to": "Monthly Closing Summary",
+   "report_ref_doctype": "Monthly Closing Period"
+  },
+  {
+   "label": "Pending Closing Tasks",
+   "type": "Link",
+   "link_type": "Report",
+   "link_to": "Pending Closing Tasks",
+   "report_ref_doctype": "Monthly Closing Period"
+  },
+  {
+   "label": "My Closing Tasks",
+   "type": "Link",
+   "link_type": "Report",
+   "link_to": "My Closing Tasks",
+   "report_ref_doctype": "Monthly Closing Period"
+  },
+  {
+   "label": "Monthly Closing User Performance",
+   "type": "Link",
+   "link_type": "Report",
+   "link_to": "Monthly Closing User Performance",
+   "report_ref_doctype": "Monthly Closing Period"
+  },
+  {
+   "label": "Monthly Closing Category Summary",
+   "type": "Link",
+   "link_type": "Report",
+   "link_to": "Monthly Closing Category Summary",
+   "report_ref_doctype": "Monthly Closing Period"
+  },
+  {
+   "label": "Monthly Closing Audit Report",
+   "type": "Link",
+   "link_type": "Report",
+   "link_to": "Monthly Closing Audit Report",
+   "report_ref_doctype": "Monthly Closing Period"
+  }
+ ],
  "modified": "2026-07-02 12:00:32.184200",
  "modified_by": "Administrator",
  "module": "Monthly Closing",
@@ -23,60 +98,7 @@
  "quick_lists": [],
  "roles": [],
  "sequence_id": 0.0,
- "shortcuts": [
-  {
-   "doc_view": "",
-   "label": "Monthly Closing Dashboard",
-   "link_to": "monthly-closing-dashboard",
-   "type": "Page"
-  },
-  {
-   "doc_view": "",
-   "label": "Monthly Closing Period",
-   "link_to": "Monthly Closing Period",
-   "type": "DocType"
-  },
-  {
-   "doc_view": "",
-   "label": "Monthly Closing Template",
-   "link_to": "Monthly Closing Template",
-   "type": "DocType"
-  },
-  {
-   "doc_view": "",
-   "label": "Monthly Closing Settings",
-   "link_to": "Monthly Closing Settings",
-   "type": "DocType"
-  },
-  {
-   "doc_view": "",
-   "label": "Monthly Closing Summary",
-   "link_to": "Monthly Closing Summary",
-   "report_ref_doctype": "Monthly Closing Period",
-   "type": "Report"
-  },
-  {
-   "doc_view": "",
-   "label": "Pending Closing Tasks",
-   "link_to": "Pending Closing Tasks",
-   "report_ref_doctype": "Monthly Closing Period",
-   "type": "Report"
-  },
-  {
-   "doc_view": "",
-   "label": "My Closing Tasks",
-   "link_to": "My Closing Tasks",
-   "report_ref_doctype": "Monthly Closing Period",
-   "type": "Report"
-  },
-  {
-   "doc_view": "",
-   "label": "Monthly Closing Audit Report",
-   "link_to": "Monthly Closing Audit Report",
-   "report_ref_doctype": "Monthly Closing Period",
-   "type": "Report"
-  }
- ],
+ "shortcuts": [],
  "title": "Monthly Closing",
  "type": "Workspace"
 }
