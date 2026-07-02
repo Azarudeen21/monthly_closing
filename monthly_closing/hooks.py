@@ -261,6 +261,7 @@ app_license = "mit"
 
 scheduler_events = {
     "daily": [
-        "monthly_closing.monthly_closing.scheduler.daily_pending_task_reminders"
+        "monthly_closing.monthly_closing.scheduler.daily_pending_task_reminders",
+        "monthly_closing.monthly_closing.scheduler.auto_create_monthly_closing_period"
     ]
 }

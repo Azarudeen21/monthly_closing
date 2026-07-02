@@ -66,3 +66,52 @@ def daily_pending_task_reminders():
             message=message,
             recipients=[user]
         )
+
+
+def auto_create_monthly_closing_period():
+    settings_template = frappe.db.get_single_value(
+        "Monthly Closing Settings",
+        "default_closing_template"
+    )
+
+    if not settings_template:
+        return
+
+    today = frappe.utils.getdate()
+    month = today.strftime("%B")
+    year = today.year
+
+    template = frappe.get_doc("Monthly Closing Template", settings_template)
+
+    for company in frappe.get_all("Company", pluck="name"):
+        existing = frappe.db.exists(
+            "Monthly Closing Period",
+            {
+                "company": company,
+                "month": month,
+                "year": year
+            }
+        )
+
+        if existing:
+            continue
+
+        doc = frappe.new_doc("Monthly Closing Period")
+        doc.company = company
+        doc.month = month
+        doc.year = year
+        doc.closing_template = settings_template
+        doc.status = "Draft"
+        doc.approval_status = "Draft"
+
+        for task in template.tasks:
+            doc.append("tasks", {
+                "task_name": task.task_name,
+                "category": task.category,
+                "responsible_user": task.default_responsible_user,
+                "status": "Pending",
+                "priority": "Medium",
+                "mandatory": 1
+            })
+
+        doc.insert(ignore_permissions=True)
