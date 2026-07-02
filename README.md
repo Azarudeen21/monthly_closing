@@ -1,33 +1,39 @@
-### Monthly Closing
+# Monthly Closing
 
-ERPNext Monthly Closing Management
+ERPNext app to manage month-end closing with templates, automated checks, approvals, reports, reminders, and dashboard.
 
-### Installation
+## Features
 
-You can install this app using the [bench](https://github.com/frappe/bench) CLI:
+- Monthly Closing Period
+- Monthly Closing Template
+- Standard Task Generator
+- Template-based task creation
+- ERPNext closing checks
+- Approval workflow
+- Evidence validation
+- Email reminder framework
+- Auto monthly period creation
+- Dashboard
+- Reports
 
-```bash
-cd $PATH_TO_YOUR_BENCH
-bench get-app $URL_OF_THIS_REPO --branch version-16
-bench install-app monthly_closing
-```
+## Installation
 
-### Contributing
+bench get-app monthly_closing <repo-url>
+bench --site <site-name> install-app monthly_closing
+bench --site <site-name> migrate
+bench build --app monthly_closing
 
-This app uses `pre-commit` for code formatting and linting. Please [install pre-commit](https://pre-commit.com/#installation) and enable it for this repository:
+## Basic Setup
 
-```bash
-cd apps/monthly_closing
-pre-commit install
-```
+1. Open Monthly Closing Settings
+2. Set Default Closing Template
+3. Create Monthly Closing Template
+4. Generate standard tasks
+5. Create Monthly Closing Period
+6. Run Closing Check
+7. Submit for Approval
+8. Approve and close
 
-Pre-commit is configured to use the following tools for checking and formatting your code:
+## Version
 
-- ruff
-- eslint
-- prettier
-- pyupgrade
-
-### License
-
-mit
+0.0.1 for ERPNext v16
