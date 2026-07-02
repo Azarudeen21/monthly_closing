@@ -1,0 +1,9 @@
+{
+  "doctype": "Report",
+  "name": "Monthly Closing User Performance",
+  "module": "Monthly Closing",
+  "ref_doctype": "Monthly Closing Period",
+  "report_type": "Script Report",
+  "is_standard": "Yes",
+  "disabled": 0
+}
