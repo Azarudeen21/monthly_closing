@@ -16,6 +16,28 @@ class MonthlyClosingPeriod(Document):
     def validate(self):
         self.set_closing_period_name()
         self.calculate_closing_percentage()
+        self.validate_evidence_required()
+
+
+    def validate_evidence_required(self):
+        require_evidence = frappe.db.get_single_value(
+            "Monthly Closing Settings",
+            "require_evidence"
+        )
+
+        if not require_evidence:
+            return
+
+        missing_evidence = [
+            task.task_name for task in self.tasks
+            if task.status == "Completed" and not task.evidence
+        ]
+
+        if missing_evidence:
+            frappe.throw(
+                "Evidence is required for completed tasks: "
+                + ", ".join(missing_evidence)
+            )
 
     def before_submit(self):
         pending_tasks = [
