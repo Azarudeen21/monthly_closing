@@ -1,52 +1,101 @@
 {
-  "doctype": "DocType",
-  "name": "Monthly Closing Settings",
-  "module": "Monthly Closing",
-  "custom": 0,
-  "issingle": 1,
-  "fields": [
-    {
-      "fieldname": "default_closing_template",
-      "fieldtype": "Link",
-      "label": "Default Closing Template",
-      "options": "Monthly Closing Template"
-    },
-    {
-      "fieldname": "require_evidence",
-      "fieldtype": "Check",
-      "label": "Require Evidence for Manual Completion",
-      "default": 0
-    },
-    {
-      "fieldname": "allow_manual_completion",
-      "fieldtype": "Check",
-      "label": "Allow Manual Completion",
-      "default": 1
-    },
-    {
-      "fieldname": "auto_lock_accounting_period",
-      "fieldtype": "Check",
-      "label": "Auto Lock Accounting Period After Approval",
-      "default": 0
-    },
-    {
-      "fieldname": "enable_email_reminders",
-      "fieldtype": "Check",
-      "label": "Enable Email Reminders",
-      "default": 0
-    },
-    {
-      "fieldname": "default_approver",
-      "fieldtype": "Link",
-      "label": "Default Approver",
-      "options": "User"
-    }
-  ],
-  "permissions": [
-    {
-      "role": "System Manager",
-      "read": 1,
-      "write": 1
-    }
-  ]
+ "doctype": "DocType",
+ "name": "Monthly Closing Settings",
+ "module": "Monthly Closing",
+ "custom": 0,
+ "issingle": 1,
+ "fields": [
+  {
+   "fieldname": "default_closing_template",
+   "fieldtype": "Link",
+   "label": "Default Closing Template",
+   "options": "Monthly Closing Template"
+  },
+  {
+   "fieldname": "require_evidence",
+   "fieldtype": "Check",
+   "label": "Require Evidence for Manual Completion",
+   "default": 0
+  },
+  {
+   "fieldname": "allow_manual_completion",
+   "fieldtype": "Check",
+   "label": "Allow Manual Completion",
+   "default": 1
+  },
+  {
+   "fieldname": "auto_lock_accounting_period",
+   "fieldtype": "Check",
+   "label": "Auto Lock Accounting Period After Approval",
+   "default": 0
+  },
+  {
+   "fieldname": "enable_email_reminders",
+   "fieldtype": "Check",
+   "label": "Enable Email Reminders",
+   "default": 0
+  },
+  {
+   "fieldname": "default_approver",
+   "fieldtype": "Link",
+   "label": "Default Approver",
+   "options": "User"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Monthly Closing Manager",
+   "read": 1,
+   "write": 1,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 0,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "permlevel": 0,
+   "select": 0,
+   "import": 0
+  },
+  {
+   "role": "Monthly Closing Approver",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 0,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "permlevel": 0,
+   "select": 0,
+   "import": 0
+  },
+  {
+   "role": "Monthly Closing Auditor",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 0,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "permlevel": 0,
+   "select": 0,
+   "import": 0
+  }
+ ]
 }

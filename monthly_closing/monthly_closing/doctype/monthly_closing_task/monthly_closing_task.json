@@ -1,81 +1,155 @@
 {
-  "doctype": "DocType",
-  "name": "Monthly Closing Task",
-  "module": "Monthly Closing",
-  "custom": 0,
-  "istable": 1,
-  "editable_grid": 1,
-  "fields": [
-    {
-      "fieldname": "task_name",
-      "fieldtype": "Data",
-      "label": "Task Name",
-      "reqd": 1,
-      "in_list_view": 1
-    },
-    {
-      "fieldname": "category",
-      "fieldtype": "Select",
-      "label": "Category",
-      "options": "Finance\nInventory\nSales\nPurchase\nPayroll\nTax\nFinal",
-      "in_list_view": 1
-    },
-    {
-      "fieldname": "status",
-      "fieldtype": "Select",
-      "label": "Status",
-      "options": "Pending\nIn Progress\nCompleted\nNot Applicable\nOverdue",
-      "default": "Pending",
-      "in_list_view": 1
-    },
-    {
-      "fieldname": "priority",
-      "fieldtype": "Select",
-      "label": "Priority",
-      "options": "Low\nMedium\nHigh\nCritical",
-      "default": "Medium",
-      "in_list_view": 1
-    },
-    {
-      "fieldname": "mandatory",
-      "fieldtype": "Check",
-      "label": "Mandatory",
-      "default": 1
-    },
-    {
-      "fieldname": "responsible_user",
-      "fieldtype": "Link",
-      "label": "Responsible User",
-      "options": "User"
-    },
-    {
-      "fieldname": "due_date",
-      "fieldtype": "Date",
-      "label": "Due Date",
-      "in_list_view": 1
-    },
-    {
-      "fieldname": "remarks",
-      "fieldtype": "Small Text",
-      "label": "Remarks"
-    },
-    {
-      "fieldname": "evidence",
-      "fieldtype": "Attach",
-      "label": "Evidence"
-    },
-    {
-      "fieldname": "checked_by",
-      "fieldtype": "Link",
-      "label": "Checked By",
-      "options": "User",
-      "read_only": 1
-    },
-    {
-      "fieldname": "checked_on",
-      "fieldtype": "Datetime",
-      "label": "Checked On",
-      "read_only": 1
-    }
-  ]
+ "doctype": "DocType",
+ "name": "Monthly Closing Task",
+ "module": "Monthly Closing",
+ "custom": 0,
+ "istable": 1,
+ "editable_grid": 1,
+ "fields": [
+  {
+   "fieldname": "task_name",
+   "fieldtype": "Data",
+   "label": "Task Name",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Select",
+   "label": "Category",
+   "options": "Finance\nInventory\nSales\nPurchase\nPayroll\nTax\nFinal",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Pending\nIn Progress\nCompleted\nNot Applicable\nOverdue",
+   "default": "Pending",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "priority",
+   "fieldtype": "Select",
+   "label": "Priority",
+   "options": "Low\nMedium\nHigh\nCritical",
+   "default": "Medium",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "mandatory",
+   "fieldtype": "Check",
+   "label": "Mandatory",
+   "default": 1
+  },
+  {
+   "fieldname": "responsible_user",
+   "fieldtype": "Link",
+   "label": "Responsible User",
+   "options": "User"
+  },
+  {
+   "fieldname": "due_date",
+   "fieldtype": "Date",
+   "label": "Due Date",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "evidence",
+   "fieldtype": "Attach",
+   "label": "Evidence"
+  },
+  {
+   "fieldname": "checked_by",
+   "fieldtype": "Link",
+   "label": "Checked By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "checked_on",
+   "fieldtype": "Datetime",
+   "label": "Checked On",
+   "read_only": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Monthly Closing User",
+   "read": 1,
+   "write": 1,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 0,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "permlevel": 0,
+   "select": 0,
+   "import": 0
+  },
+  {
+   "role": "Monthly Closing Manager",
+   "read": 1,
+   "write": 1,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 0,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "permlevel": 0,
+   "select": 0,
+   "import": 0
+  },
+  {
+   "role": "Monthly Closing Approver",
+   "read": 1,
+   "write": 1,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 0,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "permlevel": 0,
+   "select": 0,
+   "import": 0
+  },
+  {
+   "role": "Monthly Closing Auditor",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 0,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "permlevel": 0,
+   "select": 0,
+   "import": 0
+  }
+ ]
 }
