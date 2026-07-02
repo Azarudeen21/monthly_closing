@@ -265,3 +265,19 @@ scheduler_events = {
         "monthly_closing.monthly_closing.scheduler.auto_create_monthly_closing_period"
     ]
 }
+
+
+
+fixtures = [
+    {
+        "doctype": "Role",
+        "filters": [
+            ["role_name", "in", [
+                "Monthly Closing User",
+                "Monthly Closing Manager",
+                "Monthly Closing Approver",
+                "Monthly Closing Auditor"
+            ]]
+        ]
+    }
+]
