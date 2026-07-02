@@ -1,0 +1,82 @@
+{
+ "app": "monthly_closing",
+ "charts": [],
+ "content": "[{\"type\": \"header\", \"data\": {\"text\": \"Monthly Closing\"}}, {\"type\": \"paragraph\", \"data\": {\"text\": \"Manage monthly closing periods, templates, approvals, reports, and dashboard.\"}}]",
+ "creation": "2026-07-02 10:58:56.997824",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "hide_custom": 0,
+ "icon": "calendar",
+ "idx": 0,
+ "indicator_color": "blue",
+ "is_hidden": 0,
+ "label": "Monthly Closing",
+ "links": [],
+ "modified": "2026-07-02 12:00:32.184200",
+ "modified_by": "Administrator",
+ "module": "Monthly Closing",
+ "name": "Monthly Closing",
+ "number_cards": [],
+ "owner": "Administrator",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 0.0,
+ "shortcuts": [
+  {
+   "doc_view": "",
+   "label": "Monthly Closing Dashboard",
+   "link_to": "monthly-closing-dashboard",
+   "type": "Page"
+  },
+  {
+   "doc_view": "",
+   "label": "Monthly Closing Period",
+   "link_to": "Monthly Closing Period",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "",
+   "label": "Monthly Closing Template",
+   "link_to": "Monthly Closing Template",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "",
+   "label": "Monthly Closing Settings",
+   "link_to": "Monthly Closing Settings",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "",
+   "label": "Monthly Closing Summary",
+   "link_to": "Monthly Closing Summary",
+   "report_ref_doctype": "Monthly Closing Period",
+   "type": "Report"
+  },
+  {
+   "doc_view": "",
+   "label": "Pending Closing Tasks",
+   "link_to": "Pending Closing Tasks",
+   "report_ref_doctype": "Monthly Closing Period",
+   "type": "Report"
+  },
+  {
+   "doc_view": "",
+   "label": "My Closing Tasks",
+   "link_to": "My Closing Tasks",
+   "report_ref_doctype": "Monthly Closing Period",
+   "type": "Report"
+  },
+  {
+   "doc_view": "",
+   "label": "Monthly Closing Audit Report",
+   "link_to": "Monthly Closing Audit Report",
+   "report_ref_doctype": "Monthly Closing Period",
+   "type": "Report"
+  }
+ ],
+ "title": "Monthly Closing",
+ "type": "Workspace"
+}
