@@ -1,0 +1,22 @@
+[
+  {
+    "doctype": "Role",
+    "role_name": "Monthly Closing User",
+    "desk_access": 1
+  },
+  {
+    "doctype": "Role",
+    "role_name": "Monthly Closing Manager",
+    "desk_access": 1
+  },
+  {
+    "doctype": "Role",
+    "role_name": "Monthly Closing Approver",
+    "desk_access": 1
+  },
+  {
+    "doctype": "Role",
+    "role_name": "Monthly Closing Auditor",
+    "desk_access": 1
+  }
+]
